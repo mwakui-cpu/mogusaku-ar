@@ -23,10 +23,10 @@ def raster(im,depth,xy,z,faces,uv,normal,tex,rgb,light):
  return
 
 def render(name,angle):
- s=t.load(root/'assets/models'/f'{name}.glb',force='scene');ang=np.radians(angle);eye=np.array([np.sin(ang),.12,np.cos(ang)]);eye/=np.linalg.norm(eye);right=np.cross([0,1,0],eye);right/=np.linalg.norm(right);up=np.cross(eye,right);center=s.bounds.mean(0);scale=760/max(s.extents[:2]);light=np.array([-.35,.65,.8]);light/=np.linalg.norm(light);im=np.full((960,960,3),245,np.uint8);depth=np.full((960,960),-np.inf)
+ s=t.load(root/'assets/models'/f'{name}.glb',force='scene');ang=np.radians(angle);eye=np.array([np.sin(ang),.12,np.cos(ang)]);eye/=np.linalg.norm(eye);right=np.cross([0,1,0],eye);right/=np.linalg.norm(right);up=np.cross(eye,right);center=np.array([0,.132,0]) if name != "mug" else np.array([0,.047,0]);scale=760/.265 if name != "mug" else 760/.11;light=np.array([-.35,.65,.8]);light/=np.linalg.norm(light);im=np.full((960,960,3),245,np.uint8);depth=np.full((960,960),-np.inf)
  for node in s.graph.nodes_geometry:
   tr,g=s.graph[node];m=s.geometry[g].copy();m.apply_transform(tr);p=m.vertices-center;xy=np.c_[p@right,-p@up]*scale+[480,480];mat=m.visual.material;rgb=np.array(mat.baseColorFactor if mat.baseColorFactor is not None else [255]*4,dtype=float)[:3];rgb=rgb*255 if rgb.max()<=1 else rgb; tex=mat.baseColorTexture;tex=np.asarray(tex.convert('RGB')) if tex else np.full((1,1,3),255,np.uint8)
   raster(im,depth,np.ascontiguousarray(xy),np.ascontiguousarray(p@eye),m.faces,np.ascontiguousarray(m.visual.uv),np.ascontiguousarray(m.vertex_normals),tex,rgb,light)
  return cv2.resize(im,(480,480),interpolation=cv2.INTER_AREA)
 if __name__=='__main__':
- out=np.hstack([render('mogusaku_mug',a) for a in (0,45,180)]+[render('mug',20)]);cv2.imwrite(str(root/'preview.png'),out)
+ out=np.hstack([render('mogusaku_mug',a) for a in (0,45,180)]+[render('mug',20)]);cv2.imwrite(str(root/'preview.png'),out);cv2.imwrite(str(root/'comparison.png'),np.vstack([np.hstack([render(n,a) for n in ('mogusaku','mogusaku_mug','mug')]) for a in (0,45,90,180)]))

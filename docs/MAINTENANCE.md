@@ -14,3 +14,6 @@ GLBのノード名（Eye-1/Eye1、Pupil-1/Pupil1、Stem、LeafL/LeafR、Mouth、
 
 ## v0.3
 build.py は手続き的造形を再生成するコード。画像からのAI復元ではありません。Pythonの numpy、trimesh、Pillow と DejaVu Sans Condensed Bold フォント（コード内のパスを環境に合わせる）が必要です。preview.py には追加で OpenCV、Numba が必要です。公開のみの場合は不要です。
+
+## v0.5 共通マスター
+source/build.py は単体のマスターを一度生成し、所持版では腕・袖・手のみ差し替え、共通マグを一様倍率0.86で移動配置する。全GLBを再生成後 `python source/verify.py` を実行。退化面、単位法線、共通部品の頂点・面・法線、埋込テクスチャと材質の一致を検証する。法線は最終メッシュから再計算する。`source/preview.py` はCPU比較画像を生成する（PBR非再現）。ノーマルマップは表示異常の切り分けのため停止。再導入時は実機で検証する。
