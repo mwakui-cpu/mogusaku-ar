@@ -1,3 +1,5 @@
-mogusaku 静止位置維持・階層・全クリップの時刻/値/回転検査合格 18 clips 6388492 bytes
-mogusaku_mug 静止位置維持・階層・全クリップの時刻/値/回転検査合格 22 clips 6828856 bytes
-状態遷移試験: 置く→寝る→起きる→拾う 合格
+mogusaku 静止位置維持・階層・全クリップの時刻/値/回転検査合格 18 clips 6388520 bytes
+mogusaku_mug 静止位置維持・階層・全クリップの時刻/値/回転検査合格 22 clips 6828884 bytes
+hold, auto-reset, interruption, seek, peak, indefinite hold: PASS
+JS syntax PASS
+Browser rendering / visual motion / AR devices: NOT TESTED

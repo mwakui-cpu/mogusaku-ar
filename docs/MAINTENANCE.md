@@ -23,3 +23,6 @@ Python環境で `python source/build.py`（静止GLBを再生成）→ `python s
 
 ## v0.7
 静止モデルを build.py で作り、animate.py、daily.py の順に実行する。daily.py は NumPy/SciPy を使用。既に可動化済みのモデルに再実行しない。motion.js は姿勢状態（held/free/parked/lying）と操作制限を共有する。肩・肘・手首は別ノードの剛体階層。スキニングなし。カップは独立ノード。接地高は静止メッシュの頂点を回転した最低点から算出する近似で、腕の姿勢変化や補間途中の干渉は保証しない。ビューアのクロスフェードとAR側のクロスフェードは実機で調整する。
+
+## v0.8
+review.js は独立再生の時刻・保持・中断管理、review-ui.js は model-viewer への時刻反映とメモ制御です。見せ場は review-ui.js の peaks に秒数で定義。通常演技画面は performance.html。造形は v0.7 のまま、source/refine_v08.py でアニメーショントラックを調整（v0.7 の GLB から一度だけ実行。繰返し適用不可）。node source/test_review.cjs で独立再生ロジックを試験。python source/verify_animation.py で GLB 構造検査。実ブラウザでの表示は別途受入試験が必要です。
