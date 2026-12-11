@@ -17,3 +17,9 @@ build.py は手続き的造形を再生成するコード。画像からのAI復
 
 ## v0.5 共通マスター
 source/build.py は単体のマスターを一度生成し、所持版では腕・袖・手のみ差し替え、共通マグを一様倍率0.86で移動配置する。全GLBを再生成後 `python source/verify.py` を実行。退化面、単位法線、共通部品の頂点・面・法線、埋込テクスチャと材質の一致を検証する。法線は最終メッシュから再計算する。`source/preview.py` はCPU比較画像を生成する（PBR非再現）。ノーマルマップは表示異常の切り分けのため停止。再導入時は実機で検証する。
+
+## v0.6 可動階層の再生成
+Python環境で `python source/build.py`（静止GLBを再生成）→ `python source/animate.py`（可動階層とクリップを付与）→ `python source/verify.py` → `python source/verify_animation.py` の順に実行。animate.pyを同じGLBに二重適用しない。公開だけならPython不要。GLBはBlenderにインポート可能。可動部は剛体グループであり、スキン付き骨格ではない。動作名を変える際は viewer.html と marker.js の対応を確認する。
+
+## v0.7
+静止モデルを build.py で作り、animate.py、daily.py の順に実行する。daily.py は NumPy/SciPy を使用。既に可動化済みのモデルに再実行しない。motion.js は姿勢状態（held/free/parked/lying）と操作制限を共有する。肩・肘・手首は別ノードの剛体階層。スキニングなし。カップは独立ノード。接地高は静止メッシュの頂点を回転した最低点から算出する近似で、腕の姿勢変化や補間途中の干渉は保証しない。ビューアのクロスフェードとAR側のクロスフェードは実機で調整する。
