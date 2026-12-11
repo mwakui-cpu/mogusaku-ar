@@ -11,3 +11,6 @@ Python 3環境で `python -m pip install numpy trimesh Pillow`、`python source/
 GLBのノード名（Eye-1/Eye1、Pupil-1/Pupil1、Stem、LeafL/LeafR、Mouth、Mug_body/Mug_handle、Hand±1、Cuff±1）を変更するとマーカーARの部位動作が無効になるため、marker.jsも変更する。頂点位置を基準に動かす簡易方式であり、ボーン・スキンはない。別のモデルへの差し替えでは動作中心とスケールを調整する。
 
 無料の高品質化手順：Blenderを https://www.blender.org/ から入手。glTFをインポートし、設計図を参照画像として読み込み、形状・襟・袖・顔の段差を調整、必要ならリトポロジー、UVと材質の修正。glTF 2.0（GLB）でエクスポートして既存ファイルと交換する。画像から3D生成する場合は https://github.com/VAST-AI-Research/TripoSR 等の公開コード・モデルの利用条件と実行環境を確認し、背景なし・単体の原画を入力する。GPUや無料クラウドの利用枠は保証しない。生成したメッシュはそのまま採用せず、穴・背面・双葉・目・作業着・マグの分離を点検する。このAI生成工程は今回未実施。
+
+## v0.3
+build.py は手続き的造形を再生成するコード。画像からのAI復元ではありません。Pythonの numpy、trimesh、Pillow と DejaVu Sans Condensed Bold フォント（コード内のパスを環境に合わせる）が必要です。preview.py には追加で OpenCV、Numba が必要です。公開のみの場合は不要です。
